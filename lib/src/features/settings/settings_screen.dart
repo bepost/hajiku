@@ -203,13 +203,13 @@ class _SettingsList extends ConsumerWidget {
           titleAlignment: ListTileTitleAlignment.titleHeight,
           title: const Text('Hajiku is open source'),
           subtitle: Text(
-            'github.com/fujiberg/hajiku',
+            'github.com/bepost/hajiku',
             style: TextStyle(color: Theme.of(context).colorScheme.primary),
           ),
           leading: const Icon(Icons.code),
           trailing: const Icon(Icons.open_in_new, size: 16),
           onTap: () => launchUrl(
-            Uri.parse('https://github.com/fujiberg/hajiku'),
+            Uri.parse('https://github.com/bepost/hajiku'),
             mode: LaunchMode.externalApplication,
           ),
         ),
@@ -217,13 +217,13 @@ class _SettingsList extends ConsumerWidget {
           titleAlignment: ListTileTitleAlignment.titleHeight,
           title: const Text('Feedback & issues'),
           subtitle: Text(
-            'github.com/fujiberg/hajiku/issues',
+            'github.com/bepost/hajiku/issues',
             style: TextStyle(color: Theme.of(context).colorScheme.primary),
           ),
           leading: const Icon(Icons.bug_report_outlined),
           trailing: const Icon(Icons.open_in_new, size: 16),
           onTap: () => launchUrl(
-            Uri.parse('https://github.com/fujiberg/hajiku/issues'),
+            Uri.parse('https://github.com/bepost/hajiku/issues'),
             mode: LaunchMode.externalApplication,
           ),
         ),
@@ -233,7 +233,7 @@ class _SettingsList extends ConsumerWidget {
           onTap: () => showLicensePage(
             context: context,
             applicationName: 'Hajiku',
-            applicationLegalese: '© 2026 Fujiberg. MIT License.',
+            applicationLegalese: '© 2026 Bepost. MIT License.',
           ),
         ),
         const Divider(),

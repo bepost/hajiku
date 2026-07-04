@@ -31,7 +31,7 @@ iOS and Android. The flick input is intentionally mobile-first.
 - A WaniKani account with an API token
 
 ```bash
-git clone https://github.com/fujiberg/hajiku.git
+git clone https://github.com/bepost/hajiku.git
 cd hajiku
 flutter pub get
 flutter run
