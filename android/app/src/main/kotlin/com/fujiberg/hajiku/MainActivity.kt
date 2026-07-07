@@ -1,4 +1,4 @@
-package com.fujiberg.hajiku
+package nl.bepost.hajiku
 
 import io.flutter.embedding.android.FlutterActivity
 
