@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.5](https://github.com/bepost/hajiku/compare/v0.2.4...v0.2.5) (2026-07-08)
+
+
+### Bug Fixes
+
+* decode app store connect key ([#20](https://github.com/bepost/hajiku/issues/20)) ([892519a](https://github.com/bepost/hajiku/commit/892519ae20eb3abc4365076abea87b4a7a12cfb4))
+
 ## [0.2.4](https://github.com/bepost/hajiku/compare/v0.2.3...v0.2.4) (2026-07-08)
 
 
