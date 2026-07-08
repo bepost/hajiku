@@ -125,15 +125,19 @@ jobs:
             -exportPath "$RUNNER_TEMP/ios-release" \
             -exportOptionsPlist ios/ExportOptions.plist
 
+      - name: Locate IPA
+        id: ipa
+        run: echo "path=$(find "$RUNNER_TEMP/ios-release" -maxdepth 1 -name '*.ipa' -print -quit)" >> "$GITHUB_OUTPUT"
+
       - name: Attach IPA to GitHub release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release upload "${{ github.event.release.tag_name }}" "$RUNNER_TEMP/ios-release/Runner.ipa"
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.ipa.outputs.path }}"
 
       - name: Upload IPA to TestFlight
         uses: apple-actions/upload-testflight-build@v4
         with:
-          app-path: ${{ runner.temp }}/ios-release/Runner.ipa
+          app-path: ${{ steps.ipa.outputs.path }}
           api-key-id: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
           api-private-key: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
