@@ -134,13 +134,26 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.ipa.outputs.path }}"
 
+      - name: Decode App Store Connect API key
+        id: appstore-key
+        run: |
+          KEY=$(echo "${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}" | base64 -d)
+          while IFS= read -r line; do
+            [ -n "$line" ] && echo "::add-mask::$line"
+          done <<< "$KEY"
+          {
+            echo "key<<EOF"
+            echo "$KEY"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
       - name: Upload IPA to TestFlight
         uses: apple-actions/upload-testflight-build@v4
         with:
           app-path: ${{ steps.ipa.outputs.path }}
           api-key-id: ${{ secrets.APP_STORE_CONNECT_API_KEY_ID }}
           issuer-id: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
-          api-private-key: ${{ secrets.APP_STORE_CONNECT_API_KEY_BASE64 }}
+          api-private-key: ${{ steps.appstore-key.outputs.key }}
 
       - name: Clean up keychain
         if: always()
