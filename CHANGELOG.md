@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/bepost/hajiku/compare/v0.2.2...v0.2.3) (2026-07-08)
+
+
+### Bug Fixes
+
+* update xcconfig in ci ([#16](https://github.com/bepost/hajiku/issues/16)) ([13f4c79](https://github.com/bepost/hajiku/commit/13f4c79b34aabeaa3c71e0f17cab0ba174699d2f))
+
 ## [0.2.2](https://github.com/bepost/hajiku/compare/v0.2.1...v0.2.2) (2026-07-08)
 
 
