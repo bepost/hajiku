@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/bepost/hajiku/compare/v0.2.3...v0.2.4) (2026-07-08)
+
+
+### Bug Fixes
+
+* update ci to discover ipa file name ([#18](https://github.com/bepost/hajiku/issues/18)) ([e7855bf](https://github.com/bepost/hajiku/commit/e7855bfba4d8b8743e8403f1d3c65fc88f708b53))
+
 ## [0.2.3](https://github.com/bepost/hajiku/compare/v0.2.2...v0.2.3) (2026-07-08)
 
 
