@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/bepost/hajiku/compare/v0.2.0...v0.2.1) (2026-07-08)
+
+
+### Bug Fixes
+
+* allow internet access for android ([#11](https://github.com/bepost/hajiku/issues/11)) ([5aed706](https://github.com/bepost/hajiku/commit/5aed706f67b814168427e06c9ea09cfb6a65103e))
+
 ## [0.2.0](https://github.com/bepost/hajiku/compare/v0.1.0...v0.2.0) (2026-07-08)
 
 
