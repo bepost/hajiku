@@ -45,6 +45,7 @@ jobs:
   build-check:
     name: Build check (${{ matrix.target }})
     needs: analyze-and-test
+    if: "!startsWith(github.head_ref, 'release-please--')"
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
