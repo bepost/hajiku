@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/bepost/hajiku/compare/v0.2.1...v0.2.2) (2026-07-08)
+
+
+### Bug Fixes
+
+* update appname to Hajiku 弾く ([#14](https://github.com/bepost/hajiku/issues/14)) ([8b59615](https://github.com/bepost/hajiku/commit/8b59615a1329a229fda3677aec275770ae7fd621))
+
 ## [0.2.1](https://github.com/bepost/hajiku/compare/v0.2.0...v0.2.1) (2026-07-08)
 
 
