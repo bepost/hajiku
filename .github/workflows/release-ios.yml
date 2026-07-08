@@ -105,12 +105,19 @@ jobs:
             --build-name=${{ steps.version.outputs.build-name }} \
             --build-number=${{ steps.version.outputs.build-number }}
 
+          # Release.xcconfig is only included by the Runner app target (Release/Profile
+          # configs), not by any Pod/SPM package target - so scoping the manual signing
+          # overrides here (instead of passing them as global xcodebuild args) keeps them
+          # from leaking into plugin targets that don't support provisioning profiles.
+          cat >> ios/Flutter/Release.xcconfig <<EOF
+          CODE_SIGN_STYLE = Manual
+          CODE_SIGN_IDENTITY = Apple Distribution
+          DEVELOPMENT_TEAM = $TEAM_ID
+          PROVISIONING_PROFILE_SPECIFIER = $PROFILE_NAME
+          EOF
+
           xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -sdk iphoneos -configuration Release \
             -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
             archive
 
           xcodebuild -exportArchive \
