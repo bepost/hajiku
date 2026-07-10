@@ -67,7 +67,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         padding: const EdgeInsets.all(24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           children: [
             const Text(
               'Hajiku requires a WaniKani account. A free account gives access '
@@ -91,7 +91,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             const SizedBox(height: 8),
             const Text('Enable these permissions when creating your token:'),
             const SizedBox(height: 4),
-            const _ScopeChips(),
+            const _ScopeChips(['assignments:start', 'reviews:create']),
+            const SizedBox(height: 8),
+            const Text(
+              'If you want to add or edit custom answers (recommended):',
+            ),
+            const SizedBox(height: 4),
+            const _ScopeChips([
+              'study_materials:create',
+              'study_materials:update',
+            ]),
             const SizedBox(height: 16),
             TextField(
               controller: _tokenController,
@@ -130,16 +139,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _ScopeChips extends StatelessWidget {
-  const _ScopeChips();
+  const _ScopeChips(this.scopes);
 
-  static const _scopes = ['assignments:start', 'reviews:create'];
+  final List<String> scopes;
 
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 8,
       children: [
-        for (final scope in _scopes)
+        for (final scope in scopes)
           Chip(
             label: Text(
               scope,
