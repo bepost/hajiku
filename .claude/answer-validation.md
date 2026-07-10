@@ -15,7 +15,10 @@ Answer validation lives entirely in `ReviewSessionController.submitAnswer` (and 
 
 1. Strip punctuation, collapse runs of whitespace to a single space, trim.
 2. Reject as `invalidInput` if the result is empty or contains any kana character.
-3. Match against each entry in `acceptedMeanings` using `_meaningMatches`:
+3. Match against each entry in `acceptedMeanings`, plus the subject's custom
+   meaning synonyms (`ResourceService.studyMaterialFor(subjectId)`, edited via
+   the `TermInfoPanel` synonyms section — see `.claude/caching.md`), using
+   `_meaningMatches`:
    - Always require an exact match (case-insensitive) first.
    - If the accepted answer contains any digit, stop there — no fuzzy matching. ("1000" must not accept "10000".)
    - Otherwise apply Levenshtein tolerance to forgive small typos in English:
