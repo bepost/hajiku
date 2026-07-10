@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/bepost/hajiku/compare/v0.2.5...v0.2.6) (2026-07-10)
+
+
+### Bug Fixes
+
+* show error on connection issues when saving custom study material ([#23](https://github.com/bepost/hajiku/issues/23)) ([81e62f5](https://github.com/bepost/hajiku/commit/81e62f5774bff48444db14aa4443e58178722c7a))
+
 ## [0.2.5](https://github.com/bepost/hajiku/compare/v0.2.4...v0.2.5) (2026-07-08)
 
 
