@@ -1,4 +1,4 @@
-# 弾く Hajiku
+# Hajiku 弾く
 
 A cross-platform Flutter app for [WaniKani](https://www.wanikani.com) reviews and lessons.
 

@@ -25,7 +25,7 @@ class HomeScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('弾く Hajiku'),
+        title: const Text('Hajiku 弾く'),
         actions: [
           const _DownloadIndicator(),
           IconButton(
