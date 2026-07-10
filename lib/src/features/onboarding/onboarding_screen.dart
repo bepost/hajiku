@@ -64,63 +64,97 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Connect to WaniKani')),
       body: Padding(
-        padding: const EdgeInsets.all(24),
+        padding: const EdgeInsets.fromLTRB(24, 24, 24, 0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text(
-              'Hajiku requires a WaniKani account. A free account gives access '
-              'to levels 1–3; a subscription unlocks all 60 levels.',
-            ),
-            const SizedBox(height: 4),
-            _LinkButton(
-              label: 'Sign up at wanikani.com',
-              url: 'https://www.wanikani.com',
-            ),
-            const SizedBox(height: 16),
-            const Text(
-              'Enter your WaniKani API token below. You can generate one in '
-              'your WaniKani personal access token settings.',
-            ),
-            const SizedBox(height: 4),
-            _LinkButton(
-              label: 'Open token settings',
-              url: 'https://www.wanikani.com/settings/personal_access_tokens',
-            ),
-            const SizedBox(height: 8),
-            const Text('Enable these permissions when creating your token:'),
-            const SizedBox(height: 4),
-            const _ScopeChips(),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _tokenController,
-              decoration: const InputDecoration(
-                labelText: 'API token',
-                border: OutlineInputBorder(),
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.only(bottom: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      'Hajiku requires a WaniKani account. A free account '
+                      'gives access to levels 1–3; a subscription unlocks '
+                      'all 60 levels.',
+                    ),
+                    const SizedBox(height: 4),
+                    _LinkButton(
+                      label: 'Sign up at wanikani.com',
+                      url: 'https://www.wanikani.com',
+                    ),
+                    const SizedBox(height: 16),
+                    const Text(
+                      'Enter your WaniKani API token below. You can generate '
+                      'one in your WaniKani personal access token settings.',
+                    ),
+                    const SizedBox(height: 4),
+                    _LinkButton(
+                      label: 'Open token settings',
+                      url:
+                          'https://www.wanikani.com/settings/personal_access_tokens',
+                    ),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Enable these permissions when creating your token:',
+                    ),
+                    const SizedBox(height: 4),
+                    const _ScopeChips(['assignments:start', 'reviews:create']),
+                    const SizedBox(height: 8),
+                    const Text(
+                      'If you want to add or edit custom answers (recommended):',
+                    ),
+                    const SizedBox(height: 4),
+                    const _ScopeChips([
+                      'study_materials:create',
+                      'study_materials:update',
+                    ]),
+                  ],
+                ),
               ),
-              obscureText: true,
-              autocorrect: false,
-              enableSuggestions: false,
-              onSubmitted: (_) => _connect(),
             ),
-            if (_errorMessage != null) ...[
-              const SizedBox(height: 8),
-              Text(
-                _errorMessage!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16, bottom: 24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _tokenController,
+                      decoration: const InputDecoration(
+                        labelText: 'API token',
+                        border: OutlineInputBorder(),
+                      ),
+                      obscureText: true,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      onSubmitted: (_) => _connect(),
+                    ),
+                    if (_errorMessage != null) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        _errorMessage!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 16),
+                    FilledButton(
+                      onPressed: _isLoading ? null : _connect,
+                      child: _isLoading
+                          ? const SizedBox(
+                              height: 16,
+                              width: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            )
+                          : const Text('Connect'),
+                    ),
+                  ],
+                ),
               ),
-            ],
-            const SizedBox(height: 16),
-            FilledButton(
-              onPressed: _isLoading ? null : _connect,
-              child: _isLoading
-                  ? const SizedBox(
-                      height: 16,
-                      width: 16,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Text('Connect'),
             ),
           ],
         ),
@@ -130,16 +164,16 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 }
 
 class _ScopeChips extends StatelessWidget {
-  const _ScopeChips();
+  const _ScopeChips(this.scopes);
 
-  static const _scopes = ['assignments:start', 'reviews:create'];
+  final List<String> scopes;
 
   @override
   Widget build(BuildContext context) {
     return Wrap(
       spacing: 8,
       children: [
-        for (final scope in _scopes)
+        for (final scope in scopes)
           Chip(
             label: Text(
               scope,
