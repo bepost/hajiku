@@ -221,6 +221,14 @@ class _SynonymsSectionState extends ConsumerState<_SynonymsSection> {
           _editing = false;
         });
       }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Could not save custom answers. Please try again.'),
+          ),
+        );
+      }
     } finally {
       if (mounted) setState(() => _saving = false);
     }
