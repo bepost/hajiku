@@ -26,6 +26,7 @@ jobs:
           flutter-version: ${{ steps.flutter-version.outputs.version }}
           channel: stable
           cache: true
+          cache-key: 'flutter-:os:-:channel:-:version:-:arch:'
 
       - name: Install dependencies
         run: flutter pub get
