@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.7](https://github.com/bepost/hajiku/compare/v0.2.6...v0.2.7) (2026-07-10)
+
+
+### Bug Fixes
+
+* restict to small devices and portrait mode ([#25](https://github.com/bepost/hajiku/issues/25)) ([9f17687](https://github.com/bepost/hajiku/commit/9f17687a6a6e408d2ba987c3d48d2b98abf17949))
+
 ## [0.2.6](https://github.com/bepost/hajiku/compare/v0.2.5...v0.2.6) (2026-07-10)
 
 
