@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.6](https://github.com/bepost/hajiku/compare/v0.2.5...v0.2.6) (2026-07-10)
+
+
+### Bug Fixes
+
+* fix saving of custom study material ([33d0359](https://github.com/bepost/hajiku/commit/33d03595c80565c6baa5f5c2ae6fd6f5d727c36c))
+
 ## [0.2.5](https://github.com/bepost/hajiku/compare/v0.2.4...v0.2.5) (2026-07-08)
 
 
